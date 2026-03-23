@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply - Malawi Immigration Services</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="#1a5f7a" stroke="#ffffff" stroke-width="2"/>
+                        <circle cx="50" cy="50" r="35" fill="#ffffff"/>
+                        <circle cx="50" cy="50" r="25" fill="#1a5f7a"/>
+                        <text x="50" y="35" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">MW</text>
+                        <text x="50" y="50" text-anchor="middle" fill="#1a5f7a" font-size="8">IMMIGRATION</text>
+                        <text x="50" y="60" text-anchor="middle" fill="#1a5f7a" font-size="6">SERVICES</text>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>Malawi Immigration Services</h1>
+                    <p>Department of Immigration and Citizenship Services</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="appointment.html" class="active">Apply</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Appointment Form Section -->
+    <section class="appointment-section">
+        <div class="container">
+            <div class="appointment-wrapper">
+                <div class="appointment-header">
+                    <h2><i class="fas fa-file-alt"></i> Apply</h2>
+                    <p>Please fill in your details below to apply for an immigration appointment. Our team will contact you via email with available time slots.</p>
+                </div>
+
+                <form id="appointmentForm" class="appointment-form">
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="fullName"><i class="fas fa-user"></i> Full Name *</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                        <span class="error-message" id="fullNameError"></span>
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div class="form-group">
+                        <label for="dateOfBirth"><i class="fas fa-birthday-cake"></i> Date of Birth *</label>
+                        <input
+                            type="date"
+                            id="dateOfBirth"
+                            name="dateOfBirth"
+                            required
+                        >
+                        <span class="error-message" id="dateOfBirthError"></span>
+                    </div>
+
+                    <!-- Country Name -->
+                    <div class="form-group">
+                        <label for="countryName"><i class="fas fa-globe"></i> Country Name *</label>
+                        <select
+                            id="countryName"
+                            name="countryName"
+                            required
+                        >
+                            <option value="">-- Select a country --</option>
+                        </select>
+                        <span class="error-message" id="countryNameError"></span>
+                    </div>
+
+                    <!-- National ID Number -->
+                    <div class="form-group">
+                        <label for="nationalId"><i class="fas fa-id-card"></i> National ID Number *</label>
+                        <input
+                            type="text"
+                            id="nationalId"
+                            name="nationalId"
+                            placeholder="Enter your national ID number"
+                            required
+                        >
+                        <span class="error-message" id="nationalIdError"></span>
+                    </div>
+
+                    <!-- Passport Nature -->
+                    <div class="form-group">
+                        <label for="passportNature"><i class="fas fa-passport"></i> Nature of Passport *</label>
+                        <select
+                            id="passportNature"
+                            name="passportNature"
+                            required
+                        >
+                            <option value="">-- Select passport type --</option>
+                            <option value="ordinary">Ordinary</option>
+                            <option value="diplomatic">Diplomatic</option>
+                            <option value="express">Express</option>
+                        </select>
+                        <span class="error-message" id="passportNatureError"></span>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="form-group">
+                        <label for="phoneNumber"><i class="fas fa-phone"></i> Phone Number *</label>
+                        <input
+                            type="tel"
+                            id="phoneNumber"
+                            name="phoneNumber"
+                            placeholder="Enter your phone number"
+                            required
+                        >
+                        <span class="error-message" id="phoneNumberError"></span>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email Address *</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="Enter your email address"
+                            required
+                        >
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Submit Application
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-undo"></i> Clear Form
+                        </button>
+                    </div>
+                <!-- Success Message -->
+                <div id="successMessage" class="success-message" style="display: none;">
+                    <div class="success-content">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h2>Form Submitted</h2>
+                        <p>Our team will contact you after reviewing it. Thanks!</p>
+                        <div class="success-actions">
+                            <button type="button" class="btn btn-primary" onclick="resetForm()">
+                                <i class="fas fa-plus"></i> Submit Another Application
+                            </button>
+                            <a href="index.html" class="btn btn-secondary">
+                                <i class="fas fa-home"></i> Back to Home
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="#1a5f7a" stroke="#ffffff" stroke-width="2"/>
+                        <circle cx="50" cy="50" r="35" fill="#ffffff"/>
+                        <circle cx="50" cy="50" r="25" fill="#1a5f7a"/>
+                        <text x="50" y="35" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">MW</text>
+                        <text x="50" y="50" text-anchor="middle" fill="#1a5f7a" font-size="8">IMMIGRATION</text>
+                        <text x="50" y="60" text-anchor="middle" fill="#1a5f7a" font-size="6">SERVICES</text>
+                    </svg>
+                </div>
+                <p>&copy; 2024 Malawi Immigration Services. All rights reserved.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="appointment.html">Apply</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Emergency Contacts</h4>
+                <ul>
+                    <li><strong>24/7 Hotline:</strong> +265 999</li>
+                    <li><strong>Border Emergency:</strong> +265 911</li>
+                    <li><strong>Email:</strong> emergency@immigration.gov.mw</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Malawi Immigration Services</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0b3b5a 0%, #1a5f7a 60%, #d6f1ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .admin-login {
+            width: min(440px, 100%);
+            background: rgba(255, 255, 255, 0.92);
+            padding: 40px 35px;
+            border-radius: 18px;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            position: relative;
+        }
+
+        .admin-login::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 20px;
+            background: linear-gradient(110deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+            z-index: -1;
+        }
+
+        .admin-login h2 {
+            margin-bottom: 8px;
+            font-size: 1.7rem;
+            letter-spacing: 0.5px;
+            color: #0b3b5a;
+        }
+
+        .admin-login p {
+            margin-bottom: 22px;
+            color: rgba(20, 42, 68, 0.85);
+            font-size: 0.95rem;
+        }
+
+        .admin-login .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #185a77;
+            font-size: 0.88rem;
+            letter-spacing: 0.4px;
+        }
+
+        .admin-login .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(26, 95, 122, 0.25);
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+            color: #1c2f3d;
+            transition: all 0.2s ease;
+        }
+
+        .admin-login .form-group input:focus {
+            outline: none;
+            border-color: rgba(26, 95, 122, 0.7);
+            box-shadow: 0 0 0 4px rgba(26, 95, 122, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .admin-login .form-actions {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-login .btn {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+        }
+
+        .admin-login .btn-primary {
+            background: linear-gradient(135deg, #1a5f7a 0%, #2c7da0 100%);
+            color: white;
+            box-shadow: 0 10px 24px rgba(25, 103, 165, 0.25);
+        }
+
+        .admin-login .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 28px rgba(25, 103, 165, 0.35);
+        }
+
+        .admin-login .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .admin-login .error-message {
+            margin-top: 6px;
+            color: #dc3545;
+            font-size: 0.85rem;
+            min-height: 18px;
+        }
+
+        .admin-dashboard {
+            display: none;
+            padding: 20px;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #1a5f7a 0%, #2c7da0 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #1a5f7a;
+        }
+
+        .applications-table {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .applications-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .applications-table th,
+        .applications-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .applications-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #1a5f7a;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-approved { background: #d4edda; color: #155724; }
+        .status-rejected { background: #f8d7da; color: #721c24; }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8em;
+            margin-right: 5px;
+        }
+
+        .btn-approve { background: #28a745; color: white; }
+        .btn-reject { background: #dc3545; color: white; }
+        .btn-view { background: #007bff; color: white; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .applicant-info {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .applicant-info h4 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #1a5f7a;
+            font-size: 1.3em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .applicant-info h4::before {
+            content: "👤";
+            font-size: 1.2em;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            padding: 12px 15px;
+            border-radius: 8px;
+            background: white;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-color: #1a5f7a;
+        }
+
+        .info-item strong {
+            color: #495057;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .info-item strong::before {
+            content: "•";
+            color: #1a5f7a;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .info-item:nth-child(1) strong::before { content: "📝"; } /* Full Name */
+        .info-item:nth-child(2) strong::before { content: "🎂"; } /* Date of Birth */
+        .info-item:nth-child(3) strong::before { content: "🌍"; } /* Country */
+        .info-item:nth-child(4) strong::before { content: "🆔"; } /* National ID */
+        .info-item:nth-child(5) strong::before { content: "🛂"; } /* Passport Type */
+        .info-item:nth-child(6) strong::before { content: "📞"; } /* Phone */
+        .info-item:nth-child(7) strong::before { content: "📧"; } /* Email */
+        .info-item:nth-child(8) strong::before { content: "📊"; } /* Status */
+        .info-item:nth-child(9) strong::before { content: "📅"; } /* Submitted */
+        .info-item:nth-child(10) strong::before { content: "📅"; } /* Appointment Date */
+        .info-item:nth-child(11) strong::before { content: "⏰"; } /* Appointment Time */
+
+        .info-item .status-badge {
+            font-size: 0.8em;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .info-item:last-child,
+        .info-item:nth-last-child(2) {
+            border-bottom: none;
+        }
+
+        /* Special styling for admin notes */
+        .admin-notes-section {
+            grid-column: span 2;
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 1px solid #f39c12;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .admin-notes-section::before {
+            content: "📋";
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.2em;
+        }
+
+        .admin-notes-section strong {
+            color: #8b4513;
+            margin-left: 30px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .admin-notes-section .notes-content {
+            margin-left: 30px;
+            color: #5a4a42;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        /* Review Form Styling */
+        #reviewForm {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        #reviewForm h4 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #1a5f7a;
+            font-size: 1.3em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #reviewForm h4::before {
+            content: "📋";
+            font-size: 1.2em;
+        }
+
+        #reviewForm .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        #reviewForm .form-group {
+            margin-bottom: 20px;
+        }
+
+        #reviewForm .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #495057;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #reviewForm .form-group label::before {
+            content: "•";
+            color: #1a5f7a;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        #reviewForm .form-group:nth-child(1) label::before { content: "📅"; } /* Appointment Date */
+        #reviewForm .form-group:nth-child(2) label::before { content: "⏰"; } /* Appointment Time */
+        #reviewForm .form-group:nth-child(3) label::before { content: "📝"; } /* Admin Notes */
+        #reviewForm .form-group:nth-child(4) label::before { content: "📊"; } /* Status */
+
+        #reviewForm input[type="date"],
+        #reviewForm input[type="time"],
+        #reviewForm select,
+        #reviewForm textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+            color: #495057;
+        }
+
+        #reviewForm input[type="date"]:focus,
+        #reviewForm input[type="time"]:focus,
+        #reviewForm select:focus,
+        #reviewForm textarea:focus {
+            outline: none;
+            border-color: #1a5f7a;
+            box-shadow: 0 0 0 3px rgba(26, 95, 122, 0.1);
+            transform: translateY(-1px);
+        }
+
+        #reviewForm textarea {
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+            line-height: 1.5;
+        }
+
+        #reviewForm select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            padding-right: 40px;
+            appearance: none;
+        }
+
+        #reviewForm .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+        }
+
+        #reviewForm .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #reviewForm .btn-primary {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        #reviewForm .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        #reviewForm .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        #reviewForm .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+        }
+
+        #reviewForm .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+        }
+
+        #reviewForm .btn-secondary:active {
+            transform: translateY(0);
+        }
+
+        /* Profile Form Styling */
+        #profileForm {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        #profileForm h3 {
+            color: #1a5f7a;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #profileForm h3::before {
+            content: "👤";
+            font-size: 1.3em;
+        }
+
+        #profileForm .form-group {
+            margin-bottom: 20px;
+        }
+
+        #profileForm .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #495057;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #profileForm .form-group label::before {
+            content: "•";
+            color: #1a5f7a;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        #profileForm .form-group:nth-child(1) label::before { content: "👤"; } /* Full Name */
+        #profileForm .form-group:nth-child(2) label::before { content: "📧"; } /* Email */
+        #profileForm .form-group:nth-child(3) label::before { content: "🔒"; } /* Current Password */
+        #profileForm .form-group:nth-child(4) label::before { content: "🔑"; } /* New Password */
+        #profileForm .form-group:nth-child(5) label::before { content: "✓"; } /* Confirm Password */
+
+        #profileForm input[type="text"],
+        #profileForm input[type="email"],
+        #profileForm input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+            color: #495057;
+            font-family: inherit;
+        }
+
+        #profileForm input[type="text"]:focus,
+        #profileForm input[type="email"]:focus,
+        #profileForm input[type="password"]:focus {
+            outline: none;
+            border-color: #1a5f7a;
+            box-shadow: 0 0 0 3px rgba(26, 95, 122, 0.1);
+            transform: translateY(-1px);
+            background: #f0f8ff;
+        }
+
+        #profileForm input::placeholder {
+            color: #adb5bd;
+        }
+
+        #profileForm .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+        }
+
+        #profileForm .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #profileForm .btn-primary {
+            background: linear-gradient(135deg, #1a5f7a 0%, #2c7da0 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(26, 95, 122, 0.3);
+        }
+
+        #profileForm .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 95, 122, 0.4);
+        }
+
+        #profileForm .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        #profileForm .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+        }
+
+        #profileForm .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+        }
+
+        #profileForm .btn-secondary:active {
+            transform: translateY(0);
+        }
+
+        /* Password Section Styling */
+        #profileForm .form-group:nth-child(n+3) {
+            border-top: 1px solid rgba(222, 226, 230, 0.5);
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        #profileForm .form-group:nth-child(3)::before {
+            content: "🔐 Change Password (Optional)";
+            display: block;
+            color: #1a5f7a;
+            font-weight: 700;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            text-transform: none;
+            letter-spacing: normal;
+            background: rgba(26, 95, 122, 0.08);
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-left: -15px;
+            margin-right: -15px;
+            padding-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        /* Profile Message Styling */
+        #profileMessage {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            border-left: 4px solid;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        #profileMessage[style*="color: rgb(21, 87, 36)"],
+        #profileMessage.success {
+            background: #d4edda;
+            border-left-color: #28a745;
+            color: #155724;
+        }
+
+        #profileMessage[style*="color: rgb(114, 28, 36)"],
+        #profileMessage.error {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Profile Modal Header */
+        #profileModal .modal-content > div:first-child {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        #profileModal .modal-content h3 {
+            color: #1a5f7a;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #profileModal .modal-content h3::before {
+            content: "👤";
+            font-size: 1.3em;
+        }
+
+        #profileModal .modal-content button[style*="background: none"] {
+            color: #1a5f7a;
+            font-size: 1.8em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 0;
+            line-height: 1;
+        }
+
+        #profileModal .modal-content button[style*="background: none"]:hover {
+            color: #dc3545;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Login -->
+    <div id="adminLogin" class="admin-login">
+        <div class="appointment-header" style="margin-bottom: 30px;">
+            <h2><i class="fas fa-user-shield"></i> Admin Login</h2>
+            <p>Access the administration dashboard</p>
+        </div>
+
+        <form id="loginForm" class="appointment-form">
+            <div class="form-group">
+                <label for="username"><i class="fas fa-user"></i> Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter username" required>
+                <span class="error-message" id="usernameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password"><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required>
+                <span class="error-message" id="passwordError"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard">
+        <div class="admin-header">
+            <div>
+                <h2><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
+                <p>Welcome back, <span id="adminName">Admin</span></p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button id="profileBtn" class="btn btn-secondary" style="background: #17a2b8; border-color: #17a2b8;">
+                    <i class="fas fa-user-circle"></i> Profile
+                </button>
+                <button id="logoutBtn" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalApps">0</div>
+                <div>Total Applications</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pendingApps">0</div>
+                <div>Pending Review</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="approvedApps">0</div>
+                <div>Approved</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="rejectedApps">0</div>
+                <div>Rejected</div>
+            </div>
+        </div>
+
+        <!-- Applications Table -->
+        <div class="applications-table">
+            <table id="applicationsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="applicationsBody">
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-spinner fa-spin"></i> Loading applications...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Application Modal -->
+    <div id="applicationModal" class="modal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>Application Details</h3>
+                <button id="closeModal" style="background: none; border: none; font-size: 1.5em; cursor: pointer;">&times;</button>
+            </div>
+
+            <div id="applicationDetails">
+                <!-- Application details will be loaded here -->
+            </div>
+
+            <form id="reviewForm">
+                <h4>Review & Update Application</h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appointmentDate">Appointment Date</label>
+                        <input type="date" id="appointmentDate" name="appointmentDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentTime">Appointment Time</label>
+                        <input type="time" id="appointmentTime" name="appointmentTime">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminNotes">Admin Notes</label>
+                    <textarea id="adminNotes" name="adminNotes" rows="3" placeholder="Add notes about this application..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" name="status" required>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Update Application</button>
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>Admin Profile</h3>
+                <button id="closeProfile" style="background: none; border: none; font-size: 1.5em; cursor: pointer;">&times;</button>
+            </div>
+
+            <div id="profileMessage" style="margin-bottom: 15px; color: #155724; display: none;"></div>
+
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="profileFullName">Full Name</label>
+                    <input type="text" id="profileFullName" name="profileFullName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="profileEmail">Email</label>
+                    <input type="email" id="profileEmail" name="profileEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" name="currentPassword" placeholder="Enter current password">
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm new password">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" id="cancelProfile" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000/api';
+        let currentToken = null;
+        let currentApplicationId = null;
+
+        // Function to check if JWT token is expired
+        function isTokenExpired(token) {
+            if (!token) return true;
+
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                const currentTime = Date.now() / 1000;
+                return payload.exp < currentTime;
+            } catch (error) {
+                return true; // If we can't decode, assume expired
+            }
+        }
+
+        // DOM elements
+        const loginForm = document.getElementById('loginForm');
+        const adminLogin = document.getElementById('adminLogin');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const applicationsBody = document.getElementById('applicationsBody');
+        const applicationModal = document.getElementById('applicationModal');
+        const reviewForm = document.getElementById('reviewForm');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const profileBtn = document.getElementById('profileBtn');
+        const profileModal = document.getElementById('profileModal');
+        const closeModal = document.getElementById('closeModal');
+        const closeProfile = document.getElementById('closeProfile');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const cancelProfile = document.getElementById('cancelProfile');
+        const profileForm = document.getElementById('profileForm');
+        const profileMessage = document.getElementById('profileMessage');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if already logged in
+            const token = localStorage.getItem('adminToken');
+            if (token && !isTokenExpired(token)) {
+                currentToken = token;
+                showDashboard();
+            } else {
+                // Clear expired token
+                localStorage.removeItem('adminToken');
+            }
+        });
+
+        // Login form submission
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        username: username,
+                        password: password
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    currentToken = data.access_token;
+                    localStorage.setItem('adminToken', currentToken);
+                    showDashboard();
+                } else {
+                    const error = await response.json();
+                    showError('Login failed: ' + error.detail);
+                }
+            } catch (error) {
+                showError('Network error: ' + error.message);
+            }
+        });
+
+        // Show dashboard
+        async function showDashboard() {
+            adminLogin.style.display = 'none';
+            adminDashboard.style.display = 'block';
+
+            // Load admin info
+            try {
+                const response = await fetch(`${API_BASE}/auth/me`, {
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`
+                    }
+                });
+
+                if (response.ok) {
+                    const admin = await response.json();
+                    document.getElementById('adminName').textContent = admin.full_name;
+                } else if (response.status === 401) {
+                    // Token expired or invalid, redirect to login
+                    console.log('Token expired or invalid during profile load, redirecting to login');
+                    localStorage.removeItem('adminToken');
+                    currentToken = null;
+                    adminLogin.style.display = 'block';
+                    adminDashboard.style.display = 'none';
+                    showError('Session expired. Please login again.');
+                    return; // Don't continue loading applications
+                }
+            } catch (error) {
+                console.error('Error loading admin info:', error);
+            }
+
+            // Load applications and stats
+            loadApplications();
+            loadStats();
+        }
+
+        // Load applications
+        async function loadApplications() {
+            console.log('Loading applications...');
+            console.log('Current token:', currentToken ? currentToken.substring(0, 20) + '...' : 'No token');
+
+            try {
+                const response = await fetch(`${API_BASE}/applications/`, {
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`
+                    }
+                });
+
+                console.log('Response status:', response.status);
+                console.log('Response headers:', response.headers);
+
+                if (response.ok) {
+                    const applications = await response.json();
+                    console.log('Applications loaded:', applications);
+                    displayApplications(applications);
+                } else if (response.status === 401) {
+                    // Token expired or invalid, redirect to login
+                    console.log('Token expired or invalid, redirecting to login');
+                    localStorage.removeItem('adminToken');
+                    currentToken = null;
+                    adminLogin.style.display = 'block';
+                    adminDashboard.style.display = 'none';
+                    showError('Session expired. Please login again.');
+                } else {
+                    const errorText = await response.text();
+                    console.error('Failed to load applications:', response.status, errorText);
+                    showError('Failed to load applications: ' + response.status + ' - ' + errorText);
+                }
+            } catch (error) {
+                console.error('Network error loading applications:', error);
+                showError('Network error: ' + error.message);
+            }
+        }
+
+        // Load statistics
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_BASE}/applications/stats/overview`, {
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`
+                    }
+                });
+
+                if (response.ok) {
+                    const stats = await response.json();
+                    document.getElementById('totalApps').textContent = stats.total;
+                    document.getElementById('pendingApps').textContent = stats.pending;
+                    document.getElementById('approvedApps').textContent = stats.approved;
+                    document.getElementById('rejectedApps').textContent = stats.rejected;
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Display applications in table
+        function displayApplications(applications) {
+            if (applications.length === 0) {
+                applicationsBody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px;">No applications found</td></tr>';
+                return;
+            }
+
+            applicationsBody.innerHTML = applications.map(app => `
+                <tr>
+                    <td>${app.id}</td>
+                    <td>${app.full_name}</td>
+                    <td>${app.email}</td>
+                    <td>${app.phone_number}</td>
+                    <td><span class="status-badge status-${app.status}">${app.status.toUpperCase()}</span></td>
+                    <td>${new Date(app.submitted_at).toLocaleDateString()}</td>
+                    <td>
+                        <button class="action-btn btn-view" onclick="viewApplication(${app.id})">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        ${app.status === 'pending' ? `
+                            <button class="action-btn btn-approve" onclick="quickApprove(${app.id})">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="action-btn btn-reject" onclick="quickReject(${app.id})">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        ` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // View application details
+        async function viewApplication(id) {
+            currentApplicationId = id;
+            try {
+                const response = await fetch(`${API_BASE}/applications/${id}`, {
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`
+                    }
+                });
+
+                if (response.ok) {
+                    const application = await response.json();
+                    displayApplicationDetails(application);
+                    applicationModal.style.display = 'block';
+                }
+            } catch (error) {
+                showError('Error loading application details');
+            }
+        }
+
+        // Display application details in modal
+        function displayApplicationDetails(app) {
+            document.getElementById('applicationDetails').innerHTML = `
+                <div class="applicant-info">
+                    <h4>Applicant Information</h4>
+                    <div class="info-grid">
+                        <div class="info-item"><strong>Full Name:</strong> ${app.full_name}</div>
+                        <div class="info-item"><strong>Date of Birth:</strong> ${app.date_of_birth}</div>
+                        <div class="info-item"><strong>Country:</strong> ${app.country_name}</div>
+                        <div class="info-item"><strong>National ID:</strong> ${app.national_id}</div>
+                        <div class="info-item"><strong>Passport Type:</strong> ${app.passport_nature}</div>
+                        <div class="info-item"><strong>Phone:</strong> ${app.phone_number}</div>
+                        <div class="info-item"><strong>Email:</strong> ${app.email}</div>
+                        <div class="info-item"><strong>Status:</strong> <span class="status-badge status-${app.status}">${app.status.toUpperCase()}</span></div>
+                        <div class="info-item"><strong>Submitted:</strong> ${new Date(app.submitted_at).toLocaleString()}</div>
+                        ${app.appointment_date ? `<div class="info-item"><strong>Appointment Date:</strong> ${app.appointment_date}</div>` : ''}
+                        ${app.appointment_time ? `<div class="info-item"><strong>Appointment Time:</strong> ${app.appointment_time}</div>` : ''}
+                    </div>
+                    ${app.admin_notes ? `<div class="admin-notes-section"><strong>Admin Notes:</strong><div class="notes-content">${app.admin_notes}</div></div>` : ''}
+                </div>
+            `;
+
+            // Pre-fill form
+            document.getElementById('status').value = app.status;
+            document.getElementById('appointmentDate').value = app.appointment_date || '';
+            document.getElementById('appointmentTime').value = app.appointment_time || '';
+            document.getElementById('adminNotes').value = app.admin_notes || '';
+        }
+
+        // Quick approve
+        async function quickApprove(id) {
+            if (confirm('Are you sure you want to approve this application?')) {
+                await updateApplication(id, { status: 'approved' });
+            }
+        }
+
+        // Quick reject
+        async function quickReject(id) {
+            if (confirm('Are you sure you want to reject this application?')) {
+                await updateApplication(id, { status: 'rejected' });
+            }
+        }
+
+        // Update application
+        async function updateApplication(id, updates) {
+            try {
+                const response = await fetch(`${API_BASE}/applications/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(updates)
+                });
+
+                if (response.ok) {
+                    loadApplications();
+                    loadStats();
+                    if (applicationModal.style.display === 'block') {
+                        applicationModal.style.display = 'none';
+                    }
+                    alert('Application updated successfully!');
+                } else if (response.status === 401) {
+                    // Token expired or invalid, redirect to login
+                    localStorage.removeItem('adminToken');
+                    currentToken = null;
+                    adminLogin.style.display = 'block';
+                    adminDashboard.style.display = 'none';
+                    if (applicationModal.style.display === 'block') {
+                        applicationModal.style.display = 'none';
+                    }
+                    showError('Session expired. Please login again.');
+                } else {
+                    showError('Failed to update application');
+                }
+            } catch (error) {
+                showError('Network error: ' + error.message);
+            }
+        }
+
+        // Review form submission
+        reviewForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const updates = {
+                status: document.getElementById('status').value,
+                appointment_date: document.getElementById('appointmentDate').value,
+                appointment_time: document.getElementById('appointmentTime').value,
+                admin_notes: document.getElementById('adminNotes').value
+            };
+
+            await updateApplication(currentApplicationId, updates);
+        });
+
+        // Logout
+        logoutBtn.addEventListener('click', function() {
+            localStorage.removeItem('adminToken');
+            currentToken = null;
+            adminDashboard.style.display = 'none';
+            adminLogin.style.display = 'block';
+            loginForm.reset();
+        });
+
+        // Modal controls
+        closeModal.addEventListener('click', () => applicationModal.style.display = 'none');
+        cancelBtn.addEventListener('click', () => applicationModal.style.display = 'none');
+
+        profileBtn.addEventListener('click', openProfileModal);
+        closeProfile.addEventListener('click', closeProfileModal);
+        cancelProfile.addEventListener('click', closeProfileModal);
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === applicationModal) {
+                applicationModal.style.display = 'none';
+            }
+            if (e.target === profileModal) {
+                closeProfileModal();
+            }
+        });
+
+        // Profile modal helpers
+        async function openProfileModal() {
+            if (!currentToken) return;
+            try {
+                const response = await fetch(`${API_BASE}/admins/me`, {
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`
+                    }
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    showError('Failed to load profile: ' + errorText);
+                    return;
+                }
+
+                const admin = await response.json();
+                document.getElementById('profileFullName').value = admin.full_name;
+                document.getElementById('profileEmail').value = admin.email;
+                document.getElementById('currentPassword').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmPassword').value = '';
+                profileMessage.style.display = 'none';
+                profileModal.style.display = 'block';
+            } catch (error) {
+                showError('Error loading profile: ' + error.message);
+            }
+        }
+
+        function closeProfileModal() {
+            profileModal.style.display = 'none';
+            profileMessage.style.display = 'none';
+            profileForm.reset();
+        }
+
+        profileForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('profileFullName').value;
+            const email = document.getElementById('profileEmail').value;
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (newPassword && newPassword !== confirmPassword) {
+                showError('New passwords do not match');
+                return;
+            }
+
+            const updates = {
+                full_name: fullName,
+                email: email
+            };
+
+            if (newPassword) {
+                updates.current_password = currentPassword;
+                updates.new_password = newPassword;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/admins/me`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(updates)
+                });
+
+                if (response.ok) {
+                    profileMessage.textContent = 'Profile updated successfully';
+                    profileMessage.style.color = '#155724';
+                    profileMessage.style.display = 'block';
+                    const updated = await response.json();
+                    document.getElementById('adminName').textContent = updated.full_name;
+                } else if (response.status === 401) {
+                    // Token expired or invalid, redirect to login
+                    localStorage.removeItem('adminToken');
+                    currentToken = null;
+                    adminLogin.style.display = 'block';
+                    adminDashboard.style.display = 'none';
+                    profileModal.style.display = 'none';
+                    showError('Session expired. Please login again.');
+                } else {
+                    const errorText = await response.text();
+                    profileMessage.textContent = 'Update failed: ' + errorText;
+                    profileMessage.style.color = '#721c24';
+                    profileMessage.style.display = 'block';
+                }
+            } catch (error) {
+                showError('Network error: ' + error.message);
+            }
+        });
+
+        // Utility functions
+        function showError(message) {
+            alert(message);
+        }
+
+        // Global functions for onclick handlers
+        window.viewApplication = viewApplication;
+        window.quickApprove = quickApprove;
+        window.quickReject = quickReject;
+    </script>
+</body>
+</html>
