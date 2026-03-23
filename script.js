@@ -215,7 +215,7 @@ function handleFormSubmit(e) {
 // Submit application to backend
 async function submitApplication(formData) {
     try {
-        const response = await fetch('http://localhost:8000/api/applications/', {
+        const response = await fetch('https://immigrations-system.onrender.com/api/applications/', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

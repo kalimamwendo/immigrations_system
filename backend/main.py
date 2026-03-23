@@ -44,13 +44,16 @@ app.include_router(
 )
 
 # Serve static files (frontend)
-# static_path = os.path.join(os.path.dirname(__file__), "..")
-# if os.path.exists(static_path):
-#     app.mount("/", StaticFiles(directory=static_path, html=True), name="static")
+static_path = os.path.join(os.path.dirname(__file__), "..")
+if os.path.exists(static_path):
+    app.mount("/", StaticFiles(directory=static_path, html=True), name="static")
 
 @app.get("/")
 def read_root():
-    """Root endpoint"""
+    """Serve the main page"""
+    index_path = os.path.join(os.path.dirname(__file__), "..", "index.html")
+    if os.path.exists(index_path):
+        return FileResponse(index_path)
     return {"message": "Malawi Immigration Services API", "version": "1.0.0"}
 
 @app.get("/api/health")
